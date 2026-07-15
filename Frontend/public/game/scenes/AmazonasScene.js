@@ -27,6 +27,10 @@ class AmazonasScene extends Phaser.Scene {
     const W = this.scale.width;
     const H = this.scale.height;
 
+    this._startedAt = Date.now();
+    this._matchReported = false;
+    this._matchClientId = window.MatchReporter?.generateClientMatchId?.() || `match_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+
     // ── Sistema de mapa em movimento (scrolling) ──────────────────────────
 
     // Cria dois fundos empilhados para criar efeito de loop infinito
@@ -220,6 +224,11 @@ class AmazonasScene extends Phaser.Scene {
   }
 
   _gameOver() {
+    if (this._matchReported) {
+      return;
+    }
+    this._matchReported = true;
+
     // Para o movimento do mapa
     this._mapSpeed = 0;
 
@@ -258,6 +267,7 @@ class AmazonasScene extends Phaser.Scene {
       mapId: 1,
       score: finalKilometers,
       durationSeconds,
+      clientMatchId: this._matchClientId,
       metadata: {
         sceneKey: this.scene.key,
         mapName: 'AMAZONAS'

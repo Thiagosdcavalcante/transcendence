@@ -74,6 +74,7 @@ class GameScene extends Phaser.Scene {
 
     this._startedAt = Date.now();
     this._matchReported = false;
+    this._matchClientId = window.MatchReporter?.generateClientMatchId?.() || `match_${Date.now()}_${Math.random().toString(16).slice(2)}`;
 
     // Cria o Tyrannus no centro da tela
     this._tyrannus = new Tyrannus(this, W / 2, H / 2);
@@ -343,6 +344,7 @@ class GameScene extends Phaser.Scene {
       mapId,
       score: finalKilometers,
       durationSeconds,
+      clientMatchId: this._matchClientId,
       metadata: {
         sceneKey: this.scene.key,
         phaseId: this._currentPhase.id,
